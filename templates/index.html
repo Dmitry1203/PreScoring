@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Прескоринг кандидатов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Прескоринг кандидатов</h1>
+        </header>
+
+        <main>
+            <form id="prescoringForm">
+                <div class="form-group">
+                    <label for="vacancyDescription">
+                        <span class="label-text">Описание вакансии</span>
+                        <span class="required">*</span>
+                    </label>
+                    <textarea 
+                        id="vacancyDescription" 
+                        name="vacancy_description" 
+                        rows="8" 
+                        placeholder="Введите требования к кандидату, обязанности, условия работы..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="resumeUrl">
+                        <span class="label-text">Ссылка на резюме</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="url" 
+                        id="resumeUrl" 
+                        name="resume_url" 
+                        placeholder="https://gorodrabot.ru/resume/5622721"
+                        required
+                    >
+                    <small class="help-text">Поддерживаемые сайты: hh.ru (публичные), gorodrabot.ru</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                        <span class="btn-text">Анализировать кандидата</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="parseOnlyBtn">
+                        Только распарсить резюме
+                    </button>
+                </div>
+            </form>
+
+            <!-- Результаты -->
+            <div id="results" style="display: none;">
+                <h2>Результаты анализа</h2>
+                
+                <!-- Информация о кандидате -->
+                <div id="candidateInfo" class="result-section">
+                    <h3>Информация о кандидате</h3>
+                    <div id="candidateDetails"></div>
+                </div>
+
+                <!-- Оценка -->
+                <div id="scoringResults" class="result-section" style="display: none;">
+                    <h3>Оценка соответствия</h3>
+                    <div id="scoringDetails"></div>
+                </div>
+            </div>
+
+            <!-- Ошибки -->
+            <div id="error" class="error-message" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI & Python Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
